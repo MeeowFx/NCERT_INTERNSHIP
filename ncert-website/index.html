@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCERT — National Cyber Emergency Response Team</title>
+<meta name="description" content="National Cyber Emergency Response Team — 24/7 threat monitoring, incident response, digital forensics and cyber resilience for the nation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="assets/pkcert-logo.png">
+</head>
+<body>
+
+<!-- SIGNATURE ELEMENT: live operations status ticker -->
+<div class="statusbar" id="statusbar" role="status" aria-label="Live operations status">
+  <div class="statusbar__track">
+    <div class="statusbar__group">
+      <span class="statusbar__dot" aria-hidden="true"></span>
+      <span class="statusbar__label">THREAT LEVEL</span>
+      <span class="statusbar__value statusbar__value--alert" id="threatLevel">GUARDED</span>
+    </div>
+    <div class="statusbar__group">
+      <span class="statusbar__label">INCIDENTS MONITORED TODAY</span>
+      <span class="statusbar__value" id="incidentCount">4,812</span>
+    </div>
+    <div class="statusbar__group">
+      <span class="statusbar__label">SYSTEMS ONLINE</span>
+      <span class="statusbar__value">128 / 128</span>
+    </div>
+    <div class="statusbar__group">
+      <span class="statusbar__label">LAST SCAN</span>
+      <span class="statusbar__value" id="lastScan">--:--:--</span>
+    </div>
+    <div class="statusbar__group">
+      <span class="statusbar__label">SOC STATUS</span>
+      <span class="statusbar__value statusbar__value--ok">ACTIVE — 24/7</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER / NAV -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap site-header__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="assets/pkcert-logo.png" alt="" width="38" height="44">
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">NCERT</span>
+        <span class="brand__sub">National Cyber Emergency Response Team</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="Primary">
+      <a href="#departments">Departments</a>
+      <a href="#workflow">Response Workflow</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav__cta">Report an Incident</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">National Cyber Emergency Response Team</p>
+        <h1>Watching the nation's<br><span class="text-accent">attack surface</span>,<br>every second of every day.</h1>
+        <p class="hero__lede">
+          NCERT detects, analyzes, and contains cyber threats against national infrastructure —
+          coordinating Security Operations, Digital Forensics, Secure Development, and Governance
+          teams under one incident response chain.
+        </p>
+        <div class="hero__actions">
+          <a href="#departments" class="btn btn--primary">Explore our departments</a>
+          <a href="#workflow" class="btn btn--ghost">See how we respond</a>
+        </div>
+      </div>
+
+      <div class="hero__panel" aria-hidden="true">
+        <div class="console">
+          <div class="console__head">
+            <span class="console__title">OPS CONSOLE // LIVE</span>
+            <span class="console__pulse"></span>
+          </div>
+          <ul class="console__feed" id="consoleFeed">
+            <li><span class="t">02:41:09</span><span class="tag tag--info">SCAN</span> perimeter sweep complete — 0 anomalies</li>
+            <li><span class="t">02:39:52</span><span class="tag tag--warn">ALERT</span> unusual login pattern flagged — under review</li>
+            <li><span class="t">02:37:14</span><span class="tag tag--info">LOG</span> SIEM ingest rate nominal — 1.2M events/min</li>
+            <li><span class="t">02:35:01</span><span class="tag tag--ok">CLOSED</span> INC-2244 contained &amp; resolved</li>
+          </ul>
+          <div class="console__foot">
+            <div class="gauge">
+              <span class="gauge__label">Resilience Index</span>
+              <div class="gauge__bar"><div class="gauge__fill" style="width:87%"></div></div>
+              <span class="gauge__num">87</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / MANDATE -->
+  <section class="mandate" id="about">
+    <div class="wrap mandate__inner">
+      <div class="mandate__stat">
+        <span class="mandate__num">24/7</span>
+        <span class="mandate__cap">Monitoring cycle</span>
+      </div>
+      <div class="mandate__stat">
+        <span class="mandate__num">05</span>
+        <span class="mandate__cap">Operational divisions</span>
+      </div>
+      <div class="mandate__stat">
+        <span class="mandate__num">08</span>
+        <span class="mandate__cap">Stage response protocol</span>
+      </div>
+      <p class="mandate__text">
+        NCERT exists to reduce the time between compromise and containment. We combine
+        continuous monitoring, applied research, and secure engineering practice so that
+        an incident anywhere in the national network is detected early, understood quickly,
+        and closed without becoming a headline.
+      </p>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="departments" id="departments">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">Operational Divisions</p>
+      <h2 class="section-title">Five divisions. One response chain.</h2>
+
+      <div class="dept-grid" id="deptGrid">
+
+        <article class="dept-card" data-dept="01">
+          <button class="dept-card__head" aria-expanded="false">
+            <span class="dept-card__id">01</span>
+            <span class="dept-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 20 6 V12 C20 17 16.5 20.5 12 22 7.5 20.5 4 17 4 12 V6 Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </span>
+            <span class="dept-card__title">Cyber Security</span>
+            <span class="dept-card__chev" aria-hidden="true">+</span>
+          </button>
+          <div class="dept-card__body">
+            <p>Defends the network edge and every endpoint behind it, and proves the defenses actually hold before an attacker tests them for us.</p>
+            <ul>
+              <li><strong>Network Security</strong> — firewalls, segmentation, and intrusion prevention across all NCERT-monitored networks.</li>
+              <li><strong>Endpoint Security</strong> — hardening and monitoring of workstations, servers, and mobile devices.</li>
+              <li><strong>Vulnerability Assessment</strong> — scheduled scanning to find weaknesses before adversaries do.</li>
+              <li><strong>Penetration Testing</strong> — authorized, simulated attacks that validate real-world exposure.</li>
+              <li><strong>Threat Intelligence</strong> — tracking active campaigns, actors, and indicators of compromise.</li>
+              <li><strong>Security Awareness</strong> — training staff and citizens to recognize and resist social engineering.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-dept="02">
+          <button class="dept-card__head" aria-expanded="false">
+            <span class="dept-card__id">02</span>
+            <span class="dept-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+            </span>
+            <span class="dept-card__title">Security Operations Center</span>
+            <span class="dept-card__chev" aria-hidden="true">+</span>
+          </button>
+          <div class="dept-card__body">
+            <p>The watch floor. Analysts triage what the sensors see, twenty-four hours a day, so nothing sits unnoticed.</p>
+            <ul>
+              <li><strong>24/7 Security Monitoring</strong> — continuous coverage across shifts, with no observation gap.</li>
+              <li><strong>SIEM</strong> — centralized log correlation to surface patterns a single system can't see alone.</li>
+              <li><strong>Incident Detection</strong> — turning raw alerts into confirmed, actionable events.</li>
+              <li><strong>Log Monitoring</strong> — retaining and reviewing system and network logs for evidence and context.</li>
+              <li><strong>Threat Hunting</strong> — proactively searching for adversaries that evaded automated detection.</li>
+              <li><strong>Incident Response</strong> — first responders who contain and coordinate once an event is confirmed.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-dept="03">
+          <button class="dept-card__head" aria-expanded="false">
+            <span class="dept-card__id">03</span>
+            <span class="dept-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3h5l5 5v13H8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 13l-2 2 2 2M13.5 13l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="dept-card__title">Software Development</span>
+            <span class="dept-card__chev" aria-hidden="true">+</span>
+          </button>
+          <div class="dept-card__body">
+            <p>Builds the internal tools and public-facing systems NCERT runs on — with security treated as a build requirement, not an afterthought.</p>
+            <ul>
+              <li><strong>Secure Software Development</strong> — threat modeling and secure design from the first sprint.</li>
+              <li><strong>Web Applications</strong> — internal dashboards and public portals, built and maintained in-house.</li>
+              <li><strong>Mobile Applications</strong> — field and citizen-facing apps supporting reporting and response.</li>
+              <li><strong>API Development</strong> — authenticated, rate-limited integrations between NCERT systems.</li>
+              <li><strong>DevSecOps</strong> — automated security testing built into every deployment pipeline.</li>
+              <li><strong>Secure Coding Practices</strong> — standards, reviews, and static analysis enforced on every commit.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-dept="04">
+          <button class="dept-card__head" aria-expanded="false">
+            <span class="dept-card__id">04</span>
+            <span class="dept-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </span>
+            <span class="dept-card__title">Governance, Risk &amp; Compliance</span>
+            <span class="dept-card__chev" aria-hidden="true">+</span>
+          </button>
+          <div class="dept-card__body">
+            <p>Sets the rules the rest of NCERT operates within, and checks — regularly and independently — that they're being followed.</p>
+            <ul>
+              <li><strong>Information Security Policies</strong> — the written standards every division is measured against.</li>
+              <li><strong>Risk Assessment</strong> — identifying and prioritizing risk across people, process, and systems.</li>
+              <li><strong>Compliance Management</strong> — tracking obligations against regulatory and contractual requirements.</li>
+              <li><strong>ISO 27001</strong> — information security management aligned to the international standard.</li>
+              <li><strong>NIST Cybersecurity Framework</strong> — a shared vocabulary for identify, protect, detect, respond, recover.</li>
+              <li><strong>Internal Security Audits</strong> — independent checks that controls work the way they're documented.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-dept="05">
+          <button class="dept-card__head" aria-expanded="false">
+            <span class="dept-card__id">05</span>
+            <span class="dept-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="dept-card__title">Digital Forensics Laboratory</span>
+            <span class="dept-card__chev" aria-hidden="true">+</span>
+          </button>
+          <div class="dept-card__body">
+            <p>Works the aftermath of an incident with the same rigor as a physical crime scene: evidence preserved, chain of custody intact.</p>
+            <ul>
+              <li><strong>Computer Forensics</strong> — imaging and examining compromised machines without altering evidence.</li>
+              <li><strong>Mobile Device Forensics</strong> — extracting and analyzing data from phones and tablets.</li>
+              <li><strong>Memory Forensics</strong> — capturing volatile memory to catch what disk analysis alone would miss.</li>
+              <li><strong>Disk Analysis</strong> — recovering deleted, hidden, or altered files from storage media.</li>
+              <li><strong>Malware Analysis</strong> — reverse-engineering samples to understand behavior and origin.</li>
+              <li><strong>Digital Evidence Collection</strong> — documentation and custody procedures that hold up under scrutiny.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="workflow" id="workflow">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">How NCERT Functions</p>
+      <h2 class="section-title">An incident moves through eight stages.</h2>
+      <p class="workflow__intro">
+        Every event NCERT handles — from a single flagged login to a coordinated intrusion —
+        moves through the same protocol. The order matters: skipping a stage is how incidents
+        reopen.
+      </p>
+
+      <ol class="stages">
+        <li class="stage">
+          <span class="stage__num">01</span>
+          <div class="stage__body">
+            <h3>Threat Detection</h3>
+            <p>Sensors, SIEM correlation, and threat intel feeds surface behavior that deviates from baseline.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">02</span>
+          <div class="stage__body">
+            <h3>Alert Generation</h3>
+            <p>Confirmed deviations are converted into a tracked alert with severity, scope, and ownership assigned.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">03</span>
+          <div class="stage__body">
+            <h3>Incident Analysis</h3>
+            <p>Analysts establish what happened, how it happened, and what else may be affected.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">04</span>
+          <div class="stage__body">
+            <h3>Containment</h3>
+            <p>Affected systems are isolated to stop the spread while service continuity is preserved wherever possible.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">05</span>
+          <div class="stage__body">
+            <h3>Eradication</h3>
+            <p>The root cause — malware, misconfiguration, or exploited vulnerability — is removed from every affected system.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">06</span>
+          <div class="stage__body">
+            <h3>Recovery</h3>
+            <p>Systems are restored, verified clean, and returned to normal operation under close monitoring.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">07</span>
+          <div class="stage__body">
+            <h3>Reporting</h3>
+            <p>A full record — timeline, impact, and response actions — is documented for stakeholders and, where required, regulators.</p>
+          </div>
+        </li>
+        <li class="stage">
+          <span class="stage__num">08</span>
+          <div class="stage__body">
+            <h3>Lessons Learned</h3>
+            <p>The incident is reviewed against the response itself, and findings feed back into policy, tooling, and training.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact__inner">
+      <div class="contact__copy">
+        <p class="eyebrow">Report an Incident</p>
+        <h2 class="section-title">Seen something suspicious?</h2>
+        <p>Don't wait for it to escalate. Send us what you've observed and an analyst will follow up.</p>
+        <ul class="contact__list">
+          <li><strong>Emergency Hotline</strong><span>+92-XXX-XXXXXXX</span></li>
+          <li><strong>Incident Reporting</strong><span>report@ncert.gov.pk</span></li>
+          <li><strong>Operations Center</strong><span>Islamabad, Pakistan</span></li>
+        </ul>
+      </div>
+
+      <form class="contact__form" id="contactForm">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          <span>Describe the incident</span>
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary">Submit report</button>
+        <p class="contact__note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__name">NCERT</span>
+      <p>National Cyber Emergency Response Team</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h4>Divisions</h4>
+      <a href="#departments">Cyber Security</a>
+      <a href="#departments">Security Operations Center</a>
+      <a href="#departments">Software Development</a>
+      <a href="#departments">Governance, Risk &amp; Compliance</a>
+      <a href="#departments">Digital Forensics Laboratory</a>
+    </div>
+
+    <div class="site-footer__col">
+      <h4>Organization</h4>
+      <a href="#about">About NCERT</a>
+      <a href="#workflow">Response Workflow</a>
+      <a href="#contact">Report an Incident</a>
+    </div>
+
+    <div class="site-footer__col site-footer__credit">
+      <h4>Assignment Credit</h4>
+      <p>Developed by: <strong>Muhammad Ahmad</strong></p>
+      <p>Course: <strong>AI and Software Development</strong></p>
+    </div>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <span>© 2026 National Cyber Emergency Response Team (NCERT). All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
