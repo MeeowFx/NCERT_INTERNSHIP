@@ -8,6 +8,7 @@ from .exceptions import SentryLogError
 from .file_io import LogFileReader, ReportExporter, SampleLogWriter
 from .monitor import SecurityMonitor
 from .sample_data import generate_sample_logs
+from .analytics import LogAnalytics
 
 SAMPLE_DIR = "sample_data"
 REPORT_DIR = "reports"
@@ -25,6 +26,7 @@ def print_menu() -> None:
     print(" 6. Show full report (console)")
     print(" 7. Export report (.txt / .csv / .json)")
     print(" 8. List blocked IPs")
+    print(" 9. Data analysis (NumPy / Pandas)")
     print(" 0. Exit")
 
 
@@ -157,6 +159,12 @@ def main() -> None:
                     print("Blocked IPs:")
                     for ip in monitor.firewall.blocked_ips:
                         print(f"  - {ip}")
+
+            elif choice == "9":
+                if not loaded:
+                    print("[!] Load logs first.")
+                    continue
+                print(LogAnalytics(monitor).summary_report())
 
             elif choice == "0":
                 print("Exiting SentryLog. Stay safe out there.")
