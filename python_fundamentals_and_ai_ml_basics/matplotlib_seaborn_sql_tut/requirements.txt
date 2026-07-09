@@ -1,0 +1,7 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+sqlalchemy
+psycopg2-binary   # only needed if DATABASE_URL points at Postgres (local or Neon) - not needed for the default SQLite mode
