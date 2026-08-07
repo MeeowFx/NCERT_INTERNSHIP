@@ -18,5 +18,6 @@ dependencies = [
     "seaborn>=0.13.2",
     "sqlalchemy>=2.0.51",
     "torch>=2.13.0",
+    "torchvision>=0.28.0",
     "xgboost>=3.3.0",
 ]
